@@ -136,6 +136,13 @@ describe('mimeTypes', function () {
       assert.strictEqual(mimeTypes.extension('text/html; charset=UTF-8 '), 'html')
       assert.strictEqual(mimeTypes.extension('text/html ; charset=UTF-8'), 'html')
     })
+
+    it('should prefer .mov over .qt for video/quicktime', function () {
+      // mime-db lists video/quicktime as ["qt","mov"]; .mov is the common extension
+      assert.strictEqual(mimeTypes.extension('video/quicktime'), 'mov')
+      assert.strictEqual(mimeTypes.extensions['video/quicktime'][0], 'mov')
+      assert.ok(mimeTypes.extensions['video/quicktime'].indexOf('qt') !== -1)
+    })
   })
 
   describe('.lookup(extension)', function () {

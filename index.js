@@ -41,6 +41,10 @@ exports._extensionConflicts = []
 // Populate the extensions/types maps
 populateMaps(exports.extensions, exports.types)
 
+// Prefer .mov over .qt for video/quicktime
+// https://github.com/jshttp/mime-types/issues/139
+preferExtension('video/quicktime', 'mov')
+
 /**
  * Get the default charset for a MIME type.
  *
@@ -144,6 +148,29 @@ function lookup (path) {
   }
 
   return exports.types[extension] || false
+}
+
+/**
+ * Reorder extensions so a preferred extension is first.
+ * Does not mutate mime-db; replaces the extensions array copy.
+ * @private
+ */
+
+function preferExtension (type, preferred) {
+  var exts = exports.extensions[type]
+  if (!exts || !exts.length) {
+    return
+  }
+
+  var idx = exts.indexOf(preferred)
+  if (idx <= 0) {
+    return
+  }
+
+  exports.extensions[type] = [preferred].concat(
+    exts.slice(0, idx),
+    exts.slice(idx + 1)
+  )
 }
 
 /**
