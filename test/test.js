@@ -101,6 +101,24 @@ describe('mimeTypes', function () {
       assert.strictEqual(mimeTypes.contentType('text/html; charset=iso-8859-1'), 'text/html; charset=iso-8859-1')
     })
 
+    it('should attach charset when a parameter value contains "charset"', function () {
+      assert.strictEqual(mimeTypes.contentType('text/plain; name=mycharset'), 'text/plain; name=mycharset; charset=utf-8')
+    })
+
+    it('should attach charset when the subtype contains "charset"', function () {
+      assert.strictEqual(mimeTypes.contentType('text/x-charset'), 'text/x-charset; charset=utf-8')
+    })
+
+    it('should attach charset when a quoted parameter value contains "; charset="', function () {
+      assert.strictEqual(mimeTypes.contentType('text/plain; name="notes; charset=sample.txt"'), 'text/plain; name="notes; charset=sample.txt"; charset=utf-8')
+      assert.strictEqual(mimeTypes.contentType('text/plain; name="a\\"; charset=b"'), 'text/plain; name="a\\"; charset=b"; charset=utf-8')
+    })
+
+    it('should not attach charset after a quoted parameter value', function () {
+      assert.strictEqual(mimeTypes.contentType('text/plain; name="notes"; charset=utf-16'), 'text/plain; name="notes"; charset=utf-16')
+      assert.strictEqual(mimeTypes.contentType('text/html; charset="iso-8859-1"'), 'text/html; charset="iso-8859-1"')
+    })
+
     it('should return type for unknown types', function () {
       assert.strictEqual(mimeTypes.contentType('application/x-bogus'), 'application/x-bogus')
     })
