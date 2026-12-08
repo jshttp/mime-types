@@ -24,6 +24,7 @@ var mimeScore = require('./mimeScore')
 var EXTRACT_TYPE_REGEXP = /^\s*([^;\s]*)(?:;|\s|$)/
 var TEXT_TYPE_REGEXP = /^text\//i
 var CHARSET_PARAM_REGEXP = /;\s*charset\s*=/i
+var QUOTED_STRING_REGEXP = /"(?:[^"\\]|\\[\s\S])*"?/g
 
 /**
  * Module exports.
@@ -90,7 +91,7 @@ function contentType (str) {
   }
 
   // TODO: use content-type or other module
-  if (!CHARSET_PARAM_REGEXP.test(mime)) {
+  if (!CHARSET_PARAM_REGEXP.test(mime.replace(QUOTED_STRING_REGEXP, '""'))) {
     var charset = exports.charset(mime)
     if (charset) mime += '; charset=' + charset.toLowerCase()
   }
