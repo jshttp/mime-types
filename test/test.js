@@ -224,6 +224,11 @@ describe('mimeTypes', function () {
         assert.strictEqual(mimeTypes.lookup('/path/to/.json'), false)
       })
 
+      it('should return false when extension-less with backslash path', function () {
+        assert.strictEqual(mimeTypes.lookup('path\\to\\.json'), false)
+        assert.strictEqual(mimeTypes.lookup('C:\\path\\to\\.json'), false)
+      })
+
       it('should return mime type when there is extension', function () {
         assert.strictEqual(mimeTypes.lookup('/path/to/.config.json'), 'application/json')
       })
