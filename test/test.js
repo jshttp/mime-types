@@ -101,6 +101,11 @@ describe('mimeTypes', function () {
       assert.strictEqual(mimeTypes.contentType('text/html; charset=iso-8859-1'), 'text/html; charset=iso-8859-1')
     })
 
+    it('should attach charset when "charset" is not a parameter name', function () {
+      assert.strictEqual(mimeTypes.contentType('text/plain; format=charset'), 'text/plain; format=charset; charset=utf-8')
+      assert.strictEqual(mimeTypes.contentType('text/charsetx'), 'text/charsetx; charset=utf-8')
+    })
+
     it('should return type for unknown types', function () {
       assert.strictEqual(mimeTypes.contentType('application/x-bogus'), 'application/x-bogus')
     })
